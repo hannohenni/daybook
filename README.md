@@ -1,15 +1,21 @@
-# Daybook — Annual Leave Planner
+# Daybook — Annual Leave Planner / Urlaubsplaner
 
-A private-by-design, installable Progressive Web App for planning annual leave. The app calculates the actual working days in selected leave periods and excludes non-working weekdays and saved public holidays.
+An installable, offline-capable PWA for planning annual leave. The full interface is available in **English and German**. It follows the browser language on first launch (German browsers start in German); the language can be changed at any time using the selector in the app and is remembered on the device.
 
-## Features
+Ein installierbarer, offlinefähiger PWA-Jahresurlaubsplaner mit vollständiger **deutscher und englischer** Benutzeroberfläche. Beim ersten Start wird die Browsersprache übernommen (deutsche Browser starten auf Deutsch). Die Sprache lässt sich jederzeit in der App umstellen und wird auf dem Gerät gespeichert.
 
-- Personal name and annual leave entitlement.
-- Configurable working days of the week.
-- Public holidays added manually, imported from `.ics` / `.ical`, or loaded automatically by country and subdivision (including Germany → North Rhine-Westphalia, `DE-NW`).
-- Date-range leave planning with inclusive dates, notes, live working-day calculations, and year-by-year split for periods crossing New Year.
-- Yearly balances, CSV import/export, and print-ready PDF export (choose “Save as PDF” in the print dialog).
-- Local browser storage and an offline app shell after first load.
+## Live app
+
+**[https://hannohenni.github.io/daybook/](https://hannohenni.github.io/daybook/)**
+
+## Features / Funktionen
+
+- Personal name and annual leave entitlement / Name und jährlicher Urlaubsanspruch
+- Configurable working weekdays / Individuell einstellbare Arbeitstage
+- Manual holidays, calendar import (`.ics` / `.ical`) and automatic country/region holiday lists, including Germany → North Rhine-Westphalia (`DE-NW`) / Manuelle Feiertage, Kalenderimport und automatische Feiertagslisten nach Land und Region, einschließlich Deutschland → Nordrhein-Westfalen
+- Leave periods with inclusive date ranges, notes, live working-day calculations and a year-by-year split across New Year / Urlaubszeiträume mit inklusiven Datumsangaben, Notizen, Berechnung der Arbeitstage und jährlicher Aufteilung bei Jahreswechsel
+- CSV import/export and print-ready PDF export / CSV-Import und -Export sowie druckfertiger PDF-Export
+- Local browser storage and offline app shell after first load / Lokale Speicherung im Browser und Offline-Grundfunktionen nach dem ersten Laden
 
 ## Source
 
@@ -26,8 +32,6 @@ This creates the `annual-leave-planner/` project folder.
 
 The repository-level workflow in `.github/workflows/deploy.yml` reconstructs the source archive, then deploys the app to GitHub Pages whenever a commit is pushed to `main`.
 
-GitHub Pages URL: <https://hannohenni.github.io/daybook/>
-
 ## Run locally
 
 After extracting the source, serve the `annual-leave-planner` folder:
@@ -39,15 +43,19 @@ python -m http.server 8080
 
 Open <http://localhost:8080>.
 
-## Public holiday data
+## Public holiday data / Feiertagsdaten
 
-Automatic holiday loading uses the Nager.Date REST API v4: <https://nagerholidays.com/api/v4/Holidays/{countryCode}/{year}>. Region-specific holidays are matched using ISO 3166-2 subdivision codes. Fresh holiday data needs an internet connection; saved holidays remain available offline. Please verify applicable dates with your employer or relevant authority, especially company-specific closures.
+Automatic holiday loading uses the Nager.Date API. Fresh holiday data needs an internet connection; saved holidays remain available offline. Please verify applicable dates with your employer or relevant authority, especially company-specific closures.
 
-## Privacy and storage
+Zum automatischen Laden von Feiertagen wird die Nager.Date-API verwendet. Zum Abrufen neuer Feiertage ist eine Internetverbindung erforderlich; gespeicherte Feiertage bleiben offline verfügbar. Bitte prüfe die für dich geltenden Feiertage zusätzlich mit deinem Arbeitgeber bzw. der zuständigen Stelle.
 
-Settings, holidays, and leave periods are stored in the browser's `localStorage` on the current device. They are not uploaded to a Daybook server. Only when you explicitly load official holidays does the app contact Nager.Date; no personal leave details are sent. Export a CSV backup before clearing browser data or changing devices.
+## Privacy / Datenschutz
 
-## Install on a phone
+Settings, holidays and leave periods are stored in the browser's `localStorage` on the current device. They are not uploaded to a Daybook server. Only when you explicitly load official holidays does the app contact Nager.Date; no personal leave details are sent. Export a CSV backup before clearing browser data or changing devices.
 
-- **Android / desktop Chromium:** open the hosted page and use the browser's Install app command.
-- **iPhone / iPad:** open the hosted page in Safari, tap Share, then choose **Add to Home Screen**.
+Einstellungen, Feiertage und Urlaubszeiträume werden lokal im Browser (`localStorage`) gespeichert und nicht auf einen Daybook-Server übertragen. Nur beim ausdrücklichen Abruf offizieller Feiertage wird Nager.Date kontaktiert; persönliche Urlaubsdaten werden dabei nicht übertragen. Exportiere vor dem Löschen der Browserdaten oder vor einem Gerätewechsel eine CSV-Sicherung.
+
+## Install on mobile / Installation auf Mobilgeräten
+
+- **Android / desktop Chromium:** use the browser's Install app command.
+- **iPhone / iPad:** open in Safari, tap Share, then choose **Add to Home Screen**.
