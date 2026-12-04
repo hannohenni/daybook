@@ -13,19 +13,27 @@ A private-by-design, installable Progressive Web App for planning annual leave. 
 
 ## Source
 
-The complete static project is in [daybook-source.zip](./daybook-source.zip). It contains the app HTML, CSS and JavaScript, PWA manifest, service worker, icons, source README, and development Pages workflow.
+The complete static project is stored as ordered ZIP fragments under [`.source-parts/`](./.source-parts/). Reassemble and extract it with:
+
+```bash
+cat .source-parts/daybook-source.zip.part-* > daybook-source.zip
+unzip -q daybook-source.zip
+```
+
+This creates the `annual-leave-planner/` project folder.
 
 ## Deployment
 
-The repository-level workflow in `.github/workflows/deploy.yml` unpacks the source archive and deploys the app to GitHub Pages whenever a commit is pushed to `main`.
+The repository-level workflow in `.github/workflows/deploy.yml` reconstructs the source archive, then deploys the app to GitHub Pages whenever a commit is pushed to `main`.
 
 GitHub Pages URL: <https://hannohenni.github.io/daybook/>
 
 ## Run locally
 
-Download and extract `daybook-source.zip`, then serve the `annual-leave-planner` folder:
+After extracting the source, serve the `annual-leave-planner` folder:
 
 ```bash
+cd annual-leave-planner
 python -m http.server 8080
 ```
 
