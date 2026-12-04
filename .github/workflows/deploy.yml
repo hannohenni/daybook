@@ -25,8 +25,9 @@ jobs:
         uses: actions/checkout@v6
       - name: Configure Pages
         uses: actions/configure-pages@v5
-      - name: Unpack Daybook project
+      - name: Reassemble and unpack Daybook source
         run: |
+          cat .source-parts/daybook-source.zip.part-* > daybook-source.zip
           mkdir -p site
           unzip -q daybook-source.zip -d site
       - name: Upload site artifact
