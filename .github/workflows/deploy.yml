@@ -25,6 +25,8 @@ jobs:
         uses: actions/checkout@v6
       - name: Configure Pages
         uses: actions/configure-pages@v5
+        with:
+          enablement: true
       - name: Reassemble and unpack Daybook source
         run: |
           cat .source-parts/daybook-source.zip.part-* > daybook-source.zip
