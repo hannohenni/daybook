@@ -1,45 +1,45 @@
 # Daybook — Annual Leave Planner
 
-A small, installable Progressive Web App for planning annual leave. It calculates leave usage from the working days you select and excludes weekends, non-working weekdays, and saved public holidays.
+A private-by-design, installable Progressive Web App for planning annual leave. The app calculates the actual working days in selected leave periods and excludes non-working weekdays and saved public holidays.
 
 ## Features
 
-- Personal settings: name, annual entitlement, and a configurable working week.
-- Public holidays: add dates manually, import `.ics` / `.ical` calendar files, or fetch official public holidays by country and region through the Nager.Date API (the selected year and following year are fetched together to cover New Year periods).
-- Country and region presets for Germany, Austria, and Switzerland. Germany includes all 16 federal states, including North Rhine-Westphalia (`DE-NW`). Other countries can be entered using ISO codes.
-- Leave periods with inclusive start and end dates, a live working-day calculation, notes, and a year-by-year split for periods crossing New Year.
-- Annual balance calculated separately for each calendar year. Overlapping periods are rejected when entered manually; CSV imports skip exact duplicates.
-- CSV export and import for carrying plans between years or devices.
-- Print-ready PDF export (choose “Save as PDF” in the browser print dialog).
-- Local-first storage and an offline app shell. No account or server is required.
+- Personal name and annual leave entitlement.
+- Configurable working days of the week.
+- Public holidays added manually, imported from `.ics` / `.ical`, or loaded automatically by country and subdivision (including Germany → North Rhine-Westphalia, `DE-NW`).
+- Date-range leave planning with inclusive dates, notes, live working-day calculations, and year-by-year split for periods crossing New Year.
+- Yearly balances, CSV import/export, and print-ready PDF export (choose “Save as PDF” in the print dialog).
+- Local browser storage and an offline app shell after first load.
+
+## Source
+
+The complete static project is in [daybook-source.zip](./daybook-source.zip). It contains the app HTML, CSS and JavaScript, PWA manifest, service worker, icons, source README, and development Pages workflow.
+
+## Deployment
+
+The repository-level workflow in `.github/workflows/deploy.yml` unpacks the source archive and deploys the app to GitHub Pages whenever a commit is pushed to `main`.
+
+GitHub Pages URL: <https://hannohenni.github.io/daybook/>
 
 ## Run locally
 
-The app is static. Serve this folder from a local web server (service workers do not work from a `file://` URL):
+Download and extract `daybook-source.zip`, then serve the `annual-leave-planner` folder:
 
 ```bash
 python -m http.server 8080
 ```
 
-Then open <http://localhost:8080>.
-
-## Publish with GitHub Pages
-
-The included `.github/workflows/deploy.yml` publishes the static app to GitHub Pages on pushes to `main`.
-
-In repository settings, configure GitHub Pages to use **GitHub Actions** as the build and deployment source if it is not already selected.
-
-The site will be available at `https://YOUR-USERNAME.github.io/REPOSITORY-NAME/`.
+Open <http://localhost:8080>.
 
 ## Public holiday data
 
-Automatic holiday loading uses the Nager.Date REST API v4: <https://nagerholidays.com/api/v4/Holidays/{countryCode}/{year}>. The app filters country-wide public holidays and holidays whose `subdivisionCodes` contain the selected ISO 3166-2 region code. Internet access is needed to fetch new data; saved holidays remain available offline. Please verify the applicable holidays with your employer or the relevant authority, especially for company-specific closures.
+Automatic holiday loading uses the Nager.Date REST API v4: <https://nagerholidays.com/api/v4/Holidays/{countryCode}/{year}>. Region-specific holidays are matched using ISO 3166-2 subdivision codes. Fresh holiday data needs an internet connection; saved holidays remain available offline. Please verify applicable dates with your employer or relevant authority, especially company-specific closures.
 
 ## Privacy and storage
 
-Settings, holidays, and leave periods are stored in the browser's `localStorage` on the current device. They are not uploaded to a Daybook server. The only external service the app contacts is Nager.Date when you explicitly load official holiday data; no personal leave details are sent. Clearing browser data will remove the saved plan, so use CSV export for a backup or for transferring plans to another device. The interface uses system fonts so the app shell does not depend on a font CDN.
+Settings, holidays, and leave periods are stored in the browser's `localStorage` on the current device. They are not uploaded to a Daybook server. Only when you explicitly load official holidays does the app contact Nager.Date; no personal leave details are sent. Export a CSV backup before clearing browser data or changing devices.
 
 ## Install on a phone
 
-- **Android / desktop Chromium:** open the hosted page and use the Daybook install prompt (or the browser's Install app command).
+- **Android / desktop Chromium:** open the hosted page and use the browser's Install app command.
 - **iPhone / iPad:** open the hosted page in Safari, tap Share, then choose **Add to Home Screen**.
