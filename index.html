@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f5f7f5">
+  <meta name="description" content="A simple, private annual leave planner that counts your actual working days." />
+  <title>Daybook — Annual leave planner</title>
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/icon-192.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#planner" aria-label="Daybook home">
+        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32"><rect x="4" y="6" width="24" height="22" rx="6"/><path d="M10 4v5M22 4v5M4 12h24"/><path d="m11 20 3 3 7-7"/></svg></span>
+        <span><strong>daybook</strong><small>ANNUAL LEAVE</small></span>
+      </a>
+
+      <div class="sidebar-label">WORKSPACE</div>
+      <nav class="main-nav" aria-label="Main navigation">
+        <button class="nav-item active" type="button" data-screen="planner" aria-current="page">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18M8 14h.01M12 14h.01M16 14h.01M8 17h.01M12 17h.01"/></svg>
+          <span>Plan leave</span>
+        </button>
+        <button class="nav-item" type="button" data-screen="settings">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="m19.4 15 .1.1 1.4 1.1-1.4 2.4-1.7-.7a8 8 0 0 1-1.4.8l-.3 1.8h-2.8l-.3-1.8a8 8 0 0 1-1.4-.8l-1.7.7-1.4-2.4 1.4-1.1a7 7 0 0 1 0-1.7l-1.4-1.1 1.4-2.4 1.7.7a8 8 0 0 1 1.4-.8l.3-1.8h2.8l.3 1.8a8 8 0 0 1 1.4.8l1.7-.7 1.4 2.4-1.4 1.1a7 7 0 0 1 0 1.7Z" transform="translate(-1 -1) scale(1.05)"/></svg>
+          <span>Settings</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <div class="privacy-note"><span class="privacy-icon">✳</span><div><strong>Your data stays yours</strong><p>Saved on this device. No account needed.</p></div></div>
+        <button class="install-link" id="installButton" type="button" hidden><span>＋</span> Install Daybook</button>
+        <div class="sidebar-version">DAYBOOK <span>·</span> OFFLINE READY</div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div class="mobile-brand"><span class="brand-mark"><svg viewBox="0 0 32 32"><rect x="4" y="6" width="24" height="22" rx="6"/><path d="M10 4v5M22 4v5M4 12h24"/><path d="m11 20 3 3 7-7"/></svg></span><strong>daybook</strong></div>
+        <div class="breadcrumb"><span>WORKSPACE</span><span class="crumb-sep">/</span><strong id="breadcrumbCurrent">Plan leave</strong></div>
+        <div class="topbar-right"><button class="mobile-install-button" id="mobileInstallButton" type="button" hidden>Install</button><label class="sr-only" for="languageSelector">Language</label><select class="language-select" id="languageSelector" aria-label="Language"><option value="en">English</option><option value="de">Deutsch</option></select><span class="sync-status"><i></i> Saved on this device</span><span class="top-avatar" id="userInitial">Y</span></div>
+      </header>
+
+      <section class="screen active" id="plannerScreen" aria-labelledby="pageTitle">
+        <div class="page-heading">
+          <div>
+            <div class="eyebrow">YOUR TIME, WELL PLANNED</div>
+            <h1 id="pageTitle">Make room for time off.</h1>
+            <p class="page-subtitle">Plan your breaks, see the real working days, and keep track of what’s left.</p>
+          </div>
+          <div class="heading-actions">
+            <button class="button button-secondary" id="importCsvButton" type="button"><svg viewBox="0 0 24 24"><path d="M12 15V3m0 0L8 7m4-4 4 4M4 14v5a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5"/></svg> Import CSV</button>
+            <input id="csvFile" type="file" accept=".csv,text/csv" hidden>
+            <button class="button button-secondary" id="exportCsvButton" type="button"><svg viewBox="0 0 24 24"><path d="M12 3v12m0 0 4-4m-4 4-4-4M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg> Export CSV</button>
+            <button class="button button-secondary" id="exportBackupButton" type="button"><svg viewBox="0 0 24 24"><path d="M12 3v12m0 0 4-4m-4 4-4-4M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg> Export backup</button>
+            <button class="button button-secondary" id="importBackupButton" type="button"><svg viewBox="0 0 24 24"><path d="M12 15V3m0 0L8 7m4-4 4 4M4 14v5a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5"/></svg> Import backup</button>
+            <input id="backupFile" type="file" accept=".json,application/json" hidden>
+            <button class="button button-primary" id="exportPdfButton" type="button"><svg viewBox="0 0 24 24"><path d="M7 3h8l4 4v14H7zM15 3v5h5M9 13h8M9 17h6"/></svg> Export PDF</button>
+          </div>
+        </div>
+
+        <div class="year-toolbar">
+          <div class="year-label"><span class="calendar-dot"></span><span>Viewing leave balance for</span></div>
+          <label class="year-select-wrap"><span class="sr-only">Leave balance year</span><select id="yearSelector" aria-label="Leave balance year"></select><svg viewBox="0 0 24 24"><path d="m7 10 5 5 5-5"/></svg></label>
+          <span class="year-hint">Your entitlement is applied separately to each calendar year.</span>
+        </div>
+
+        <div class="stats-grid">
+          <article class="stat-card stat-balance">
+            <div class="stat-top"><span>Days remaining</span><span class="stat-icon">↗</span></div>
+            <div class="stat-value" id="remainingDays">30<span> days</span></div>
+            <div class="stat-foot"><div class="progress-track"><i id="balanceProgress"></i></div><small id="balanceCaption">0 of 30 days planned</small></div>
+          </article>
+          <article class="stat-card">
+            <div class="stat-top"><span>Annual entitlement</span><span class="stat-icon stat-icon-muted">◷</span></div>
+            <div class="stat-value" id="entitlementValue">30<span> days</span></div>
+            <div class="stat-foot stat-foot-text">Your yearly allowance</div>
+          </article>
+          <article class="stat-card">
+            <div class="stat-top"><span>Days planned</span><span class="stat-icon stat-icon-muted">▤</span></div>
+            <div class="stat-value" id="plannedValue">0<span> days</span></div>
+            <div class="stat-foot stat-foot-text" id="plannedCaption">No leave booked yet</div>
+          </article>
+          <article class="stat-card">
+            <div class="stat-top"><span>Planned periods</span><span class="stat-icon stat-icon-muted">⌁</span></div>
+            <div class="stat-value" id="periodCount">0</div>
+            <div class="stat-foot stat-foot-text">Across all calendar years</div>
+          </article>
+        </div>
+
+        <div class="content-grid">
+          <section class="panel planner-panel">
+            <div class="panel-heading">
+              <div><div class="eyebrow">NEW TIME OFF</div><h2>Plan a leave period</h2><p>Choose your first and last day. We’ll count only your working days.</p></div>
+              <span class="panel-symbol">✳</span>
+            </div>
+            <div class="date-fields">
+              <label class="field"><span>Start date</span><div class="input-wrap"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg><input id="leaveStart" type="date" /></div></label>
+              <label class="field"><span>End date <small>(inclusive)</small></span><div class="input-wrap"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg><input id="leaveEnd" type="date" /></div></label>
+            </div>
+            <label class="field note-field"><span>Note <small>(optional)</small></span><input id="leaveNote" type="text" maxlength="120" placeholder="e.g. Summer break, family visit…"></label>
+
+            <div class="calculation-box" id="calculationBox" aria-live="polite">
+              <div class="calculation-main"><span class="calculation-check">✓</span><div><strong id="previewTitle">Your working days</strong><small id="previewCaption">Choose a date range to see the calculation.</small></div></div>
+              <div class="calculation-number" id="previewDays">—<small> days</small></div>
+              <div class="calculation-details" id="previewDetails"></div>
+            </div>
+            <div class="form-message" id="formMessage" role="status"></div>
+            <div class="panel-actions"><button class="button button-primary button-wide" id="saveLeaveButton" type="button" disabled><span>＋</span> Add to my plan</button><span class="shortcut-hint">Dates are counted inclusively</span></div>
+          </section>
+
+          <section class="panel calendar-panel">
+            <div class="panel-heading compact-heading"><div><div class="eyebrow">YOUR YEAR AT A GLANCE</div><h2>Leave overview</h2><p id="overviewSubtitle">A quick look at your planned time off.</p></div><div class="mini-calendar-icon">▦</div></div>
+            <div class="overview-metrics"><div><span class="metric-dot metric-dot-planned"></span><span>Planned</span><strong id="overviewPlanned">0 days</strong></div><div><span class="metric-dot metric-dot-left"></span><span>Remaining</span><strong id="overviewRemaining">30 days</strong></div></div>
+            <div class="year-progress"><div class="year-progress-fill" id="yearProgressFill"></div></div>
+            <div class="month-strip" id="monthStrip" aria-label="Leave by month"></div>
+            <div class="overview-footer"><span><i class="legend-swatch"></i> Leave days in selected year</span><span id="holidayCountLabel">0 public holidays added</span></div>
+          </section>
+        </div>
+
+        <section class="panel requests-panel">
+          <div class="requests-heading"><div><div class="eyebrow">THE PLAN</div><h2>Your leave periods</h2><p>All your planned time off, including periods that cross into another year.</p></div><div class="request-actions"><span class="request-count" id="requestCount">0 periods</span><button class="text-button" id="clearPlansButton" type="button" hidden>Clear all</button></div></div>
+          <div id="requestsList" class="requests-list"></div>
+          <div id="emptyRequests" class="empty-state"><div class="empty-illustration"><span>☀</span><i></i></div><strong>Nothing planned just yet</strong><p>Add your first leave period above. Your weekends and public holidays won’t use up any leave days.</p><button class="text-button" type="button" data-scroll-to="leaveStart">Plan your first break <span>↗</span></button></div>
+        </section>
+        <footer class="page-footer"><span>Daybook <span class="footer-dot">·</span> A little more time for what matters.</span><button type="button" class="text-button" data-screen="settings">Review your settings ↗</button></footer>
+      </section>
+
+      <section class="screen" id="settingsScreen" aria-labelledby="settingsTitle">
+        <div class="page-heading settings-heading">
+          <div><div class="eyebrow">MAKE IT YOURS</div><h1 id="settingsTitle">Your leave settings.</h1><p class="page-subtitle">Set up your working week and the holidays that matter where you live.</p></div>
+          <div class="settings-save-status"><span class="save-pulse"></span> Changes save automatically</div>
+        </div>
+        <div class="settings-layout">
+          <div class="settings-main-column">
+            <section class="panel settings-panel">
+              <div class="settings-section-heading"><span class="section-number">01</span><div><h2>Your details</h2><p>A few basics to personalise your leave plan.</p></div></div>
+              <div class="settings-fields profile-fields">
+                <label class="field"><span>Your name</span><input id="personName" type="text" maxlength="80" placeholder="e.g. Alex Morgan"></label>
+                <label class="field"><span>Annual leave entitlement</span><div class="number-suffix"><input id="annualEntitlement" type="number" min="0" max="365" step="0.5" value="30"><span>days / year</span></div><small class="field-help">The same yearly allowance is used for each calendar year.</small></label>
+              </div>
+            </section>
+
+            <section class="panel settings-panel">
+              <div class="settings-section-heading"><span class="section-number">02</span><div><h2>Your working week</h2><p>Select the days you are normally expected to work.</p></div></div>
+              <div class="weekday-picker" id="weekdayPicker" role="group" aria-label="Working days">
+                <button type="button" data-day="1" class="weekday selected"><span>MON</span><b>M</b></button>
+                <button type="button" data-day="2" class="weekday selected"><span>TUE</span><b>T</b></button>
+                <button type="button" data-day="3" class="weekday selected"><span>WED</span><b>W</b></button>
+                <button type="button" data-day="4" class="weekday selected"><span>THU</span><b>T</b></button>
+                <button type="button" data-day="5" class="weekday selected"><span>FRI</span><b>F</b></button>
+                <button type="button" data-day="6" class="weekday"><span>SAT</span><b>S</b></button>
+                <button type="button" data-day="0" class="weekday"><span>SUN</span><b>S</b></button>
+              </div>
+              <div class="inline-tip"><span>ⓘ</span> Only selected weekdays can count as annual leave. Public holidays are excluded as well.</div>
+            </section>
+
+            <section class="panel settings-panel holidays-panel">
+              <div class="settings-section-heading"><span class="section-number">03</span><div><h2>Public holidays</h2><p>Add the days your workplace observes as public holidays.</p></div></div>
+              <div class="holiday-source-card">
+                <div class="holiday-source-icon">⌖</div>
+                <div class="holiday-source-content"><strong>Find official public holidays</strong><p>Load holidays automatically for your country and region.</p></div>
+                <span class="source-tag">ONLINE</span>
+              </div>
+              <div class="settings-fields location-fields">
+                <label class="field"><span>Country</span><select id="countrySelect"><option value="DE">Germany</option><option value="AT">Austria</option><option value="CH">Switzerland</option><option value="OTHER">Other country…</option></select></label>
+                <label class="field" id="regionField"><span>State / region</span><select id="regionSelect"></select></label>
+                <label class="field custom-code-field" id="customCountryField" hidden><span>ISO country code</span><input id="customCountryCode" type="text" maxlength="2" placeholder="e.g. FR"></label>
+                <label class="field custom-code-field" id="customRegionField" hidden><span>ISO region code <small>(optional)</small></span><input id="customRegionCode" type="text" maxlength="12" placeholder="e.g. FR-IDF"></label>
+              </div>
+              <div class="holiday-fetch-row"><label class="field"><span>Year</span><select id="holidayYear"></select></label><button class="button button-secondary" id="loadHolidaysButton" type="button"><svg viewBox="0 0 24 24"><path d="M20 7v5h-5M4 17v-5h5"/><path d="M5.5 9a7 7 0 0 1 12-2L20 12M4 12l2.5 5a7 7 0 0 0 12-2"/></svg> Load holidays</button></div>
+              <p class="source-disclaimer">Holiday data provided by Nager.Date. Check local rules and employer-specific days before relying on the list.</p>
+              <div class="holiday-list-heading"><strong>Added holidays</strong><span id="holidayListCount">0 dates</span></div>
+              <div class="holiday-list" id="holidayList"></div>
+              <div class="add-holiday-form">
+                <div class="add-holiday-title">Add a holiday manually</div>
+                <div class="manual-holiday-fields"><label class="field"><span>Date</span><input id="manualHolidayDate" type="date"></label><label class="field"><span>Name</span><input id="manualHolidayName" type="text" maxlength="80" placeholder="e.g. Company closure"></label><button class="button button-primary" id="addHolidayButton" type="button">Add holiday</button></div>
+              </div>
+              <div class="calendar-import-row"><div class="calendar-import-icon">▣</div><div><strong>Import from a calendar</strong><p>Choose an .ics or .ical file exported from your calendar. All-day and multi-day events are supported.</p></div><label class="button button-secondary import-file-label" for="icsFile">Choose calendar<input id="icsFile" type="file" accept=".ics,.ical,text/calendar" hidden></label></div>
+              <div class="form-message" id="holidayMessage" role="status"></div>
+            </section>
+          </div>
+          <aside class="settings-aside">
+            <div class="panel settings-summary-card"><div class="summary-sparkle">✳</div><div class="eyebrow">YOUR SETUP</div><h3 id="settingsSummaryName">Your leave plan</h3><div class="summary-stat"><strong id="settingsSummaryDays">30</strong><span>days of annual leave</span></div><div class="summary-stat"><strong id="settingsSummaryWeek">5</strong><span>working days each week</span></div><div class="summary-stat"><strong id="settingsSummaryHolidays">0</strong><span>public holidays saved</span></div><div class="summary-divider"></div><p>Daybook works offline after your first visit. Your plans and settings stay in this browser on this device.</p></div>
+            <div class="tip-card"><span>✦</span><div><strong>One less thing to calculate</strong><p>Weekends, public holidays and non-working weekdays are automatically left out of your leave count.</p></div></div>
+          </aside>
+        </div>
+        <footer class="page-footer"><span>Daybook <span class="footer-dot">·</span> A little more time for what matters.</span><button type="button" class="text-button" data-screen="planner">Back to your plan ↗</button></footer>
+      </section>
+    </main>
+    <nav class="mobile-bottom-nav" aria-label="Main navigation">
+      <button class="mobile-nav-item active" type="button" data-screen="planner" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18M8 14h.01M12 14h.01M16 14h.01"/></svg><span>Plan leave</span></button>
+      <button class="mobile-nav-item" type="button" data-screen="settings"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15.2 21 16.4l-1.6 2.7-2-.8a7 7 0 0 1-1.5.8l-.4 2h-3l-.4-2a7 7 0 0 1-1.5-.8l-2 .8L7 16.4l1.6-1.2a7 7 0 0 1 0-1.8L7 12.2l1.6-2.7 2 .8a7 7 0 0 1 1.5-.8l.4-2h3l.4 2a7 7 0 0 1 1.5.8l2-.8 1.6 2.7-1.6 1.2a7 7 0 0 1 0 1.8Z"/></svg><span>Settings</span></button>
+    </nav>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js" defer></script>
+</body>
+</html>
