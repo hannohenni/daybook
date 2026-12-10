@@ -29,7 +29,7 @@ jobs:
           enablement: true
       - name: Reassemble and unpack Daybook source
         run: |
-          cat .source-parts/daybook-source.zip.part-* > daybook-source.zip
+          cat .source-parts/daybook-source.zip.part-* | base64 -d > daybook-source.zip
           mkdir -p site
           unzip -q daybook-source.zip -d site
       - name: Upload site artifact
