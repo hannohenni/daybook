@@ -16,6 +16,7 @@ const DE_TRANSLATIONS = {
   'OFFLINE READY':'OFFLINE BEREIT','YOUR TIME, WELL PLANNED':'DEINE ZEIT, GUT GEPLANT',
   'Make room for time off.':'Schaffe Raum für freie Zeit.','Plan your breaks, see the real working days, and keep track of what’s left.':'Plane deine Auszeiten, sieh die tatsächlichen Arbeitstage und behalte deinen Resturlaub im Blick.',
   'Import':'Importieren','Export':'Exportieren',
+  'Please enter a valid year.':'Bitte gib ein gültiges Jahr ein.',
   'Backup export ready':'Backup-Export ist bereit',
   'Backup restored: {periods} leave periods, {holidays} public holidays.':'Backup wiederhergestellt: {periods} Urlaubszeiträume, {holidays} Feiertage.',
   'Replace all current data with this backup?':'Alle aktuellen Daten durch dieses Backup ersetzen?',
@@ -310,7 +311,16 @@ function splitDatesByYear(dates) {
   dates.forEach(key => { const year = key.slice(0,4); counts[year] = (counts[year] || 0) + 1; });
   return counts;
 }
-function selectedYear() { return Number($('yearSelector').value || nowYear); }
+let currentPlannerYear = nowYear;
+let currentHolidayYear = nowYear;
+function validYear(value) {
+  const text = String(value).trim();
+  if (!/^\d{4}$/.test(text)) return null;
+  const year = Number(text);
+  return year >= 1900 && year <= 2100 ? year : null;
+}
+function selectedYear() { return currentPlannerYear; }
+function selectedHolidayYear() { return currentHolidayYear; }
 function allBookedDates() {
   const booked = new Set();
   state.requests.forEach(request => workingDates(request.start, request.end).forEach(key => booked.add(key)));
@@ -338,15 +348,13 @@ function requestLabel(request) {
 }
 function renderYearSelectors() {
   const years = yearList();
-  const plannerSelect = $('yearSelector');
-  const current = plannerSelect.value ? Number(plannerSelect.value) : nowYear;
-  plannerSelect.innerHTML = years.map(y => `<option value="${y}">${y}</option>`).join('');
-  plannerSelect.value = years.includes(current) ? String(current) : String(nowYear);
-  const holidayYear = $('holidayYear');
-  const hCurrent = holidayYear.value ? Number(holidayYear.value) : nowYear;
-  const hYears = [...new Set([...yearRange(), hCurrent])].sort((a,b)=>a-b);
-  holidayYear.innerHTML = hYears.map(y=>`<option value="${y}">${y}</option>`).join('');
-  holidayYear.value = hYears.includes(hCurrent) ? String(hCurrent) : String(nowYear);
+  const plannerInput = $('yearSelector');
+  plannerInput.value = String(currentPlannerYear);
+  $('yearOptions').innerHTML = years.map(y=>`<option value="${y}"></option>`).join('');
+  const holidayInput = $('holidayYear');
+  const hYears = [...new Set([...yearRange(), currentHolidayYear])].sort((a,b)=>a-b);
+  holidayInput.value = String(currentHolidayYear);
+  $('holidayYearOptions').innerHTML = hYears.map(y=>`<option value="${y}"></option>`).join('');
 }
 function renderPlanner() {
   renderYearSelectors();
@@ -466,7 +474,7 @@ function updateSettingsSummary() {
   $('settingsSummaryHolidays').textContent = state.holidays.length;
 }
 function renderHolidayList() {
-  const year = Number($('holidayYear').value || nowYear);
+  const year = selectedHolidayYear();
   const list = state.holidays.filter(h => h.date && Number(h.date.slice(0,4)) === year).sort((a,b)=>a.date.localeCompare(b.date));
   $('holidayListCount').textContent = tr(list.length===1 ? '{count} date' : '{count} dates',{count:list.length});
   if (!list.length) { $('holidayList').innerHTML = `<div class="holiday-empty">${tr('No holidays saved for {year}. Load the official list, import a calendar, or add dates manually.',{year})}</div>`; return; }
@@ -491,7 +499,7 @@ function makeId() { return (crypto && crypto.randomUUID) ? crypto.randomUUID() :
 function escapeHtml(value) { return String(value ?? '').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch])); }
 
 async function loadOfficialHolidays() {
-  const year = Number($('holidayYear').value || nowYear);
+  const year = selectedHolidayYear();
   let country = state.country === 'OTHER' ? String(state.customCountryCode || '').trim().toUpperCase() : state.country;
   const region = state.country === 'OTHER' ? String(state.customRegionCode || '').trim().toUpperCase() : state.region;
   if (!/^[A-Z]{2}$/.test(country)) { $('holidayMessage').textContent = tr('Enter a valid two-letter ISO country code first.'); return; }
@@ -731,8 +739,16 @@ function bindEvents() {
   document.querySelectorAll('[data-screen]').forEach(button=>button.addEventListener('click',()=>switchScreen(button.dataset.screen)));
   document.querySelectorAll('[data-scroll-to]').forEach(button=>button.addEventListener('click',()=>$(button.dataset.scrollTo).scrollIntoView({behavior:'smooth',block:'center'})));
   $('languageSelector').addEventListener('change',event=>{state.language=event.target.value==='de'?'de':'en';saveState();applyStaticLanguage();renderSettings();renderPlanner();});
-  $('yearSelector').addEventListener('change',renderPlanner);
-  $('holidayYear').addEventListener('change',renderHolidayList);
+  $('yearSelector').addEventListener('change',()=>{
+    const year=validYear($('yearSelector').value);
+    if(year===null){$('yearSelector').value=String(currentPlannerYear);showToast(tr('Please enter a valid year.'));return;}
+    currentPlannerYear=year;renderPlanner();
+  });
+  $('holidayYear').addEventListener('change',()=>{
+    const year=validYear($('holidayYear').value);
+    if(year===null){$('holidayYear').value=String(currentHolidayYear);showToast(tr('Please enter a valid year.'));return;}
+    currentHolidayYear=year;renderHolidayList();
+  });
   ['leaveStart','leaveEnd'].forEach(id=>$(id).addEventListener('change',updatePreview));
   $('saveLeaveButton').addEventListener('click',addLeave);
   $('requestsList').addEventListener('click',event=>{const btn=event.target.closest('[data-delete-request]');if(btn)deleteRequest(btn.dataset.deleteRequest);});

@@ -75,7 +75,8 @@
 
         <div class="year-toolbar">
           <div class="year-label"><span class="calendar-dot"></span><span>Viewing leave balance for</span></div>
-          <label class="year-select-wrap"><span class="sr-only">Leave balance year</span><select id="yearSelector" aria-label="Leave balance year"></select><svg viewBox="0 0 24 24"><path d="m7 10 5 5 5-5"/></svg></label>
+          <label class="year-select-wrap"><span class="sr-only">Leave balance year</span><input id="yearSelector" type="text" list="yearOptions" inputmode="numeric" autocomplete="off" aria-label="Leave balance year"></label>
+          <datalist id="yearOptions"></datalist>
           <span class="year-hint">Your entitlement is applied separately to each calendar year.</span>
         </div>
 
@@ -182,7 +183,7 @@
                 <label class="field custom-code-field" id="customCountryField" hidden><span>ISO country code</span><input id="customCountryCode" type="text" maxlength="2" placeholder="e.g. FR"></label>
                 <label class="field custom-code-field" id="customRegionField" hidden><span>ISO region code <small>(optional)</small></span><input id="customRegionCode" type="text" maxlength="12" placeholder="e.g. FR-IDF"></label>
               </div>
-              <div class="holiday-fetch-row"><label class="field"><span>Year</span><select id="holidayYear"></select></label><button class="button button-secondary" id="loadHolidaysButton" type="button"><svg viewBox="0 0 24 24"><path d="M20 7v5h-5M4 17v-5h5"/><path d="M5.5 9a7 7 0 0 1 12-2L20 12M4 12l2.5 5a7 7 0 0 0 12-2"/></svg> Load holidays</button></div>
+              <div class="holiday-fetch-row"><label class="field"><span>Year</span><input id="holidayYear" type="text" list="holidayYearOptions" inputmode="numeric" autocomplete="off"></label><datalist id="holidayYearOptions"></datalist><button class="button button-secondary" id="loadHolidaysButton" type="button"><svg viewBox="0 0 24 24"><path d="M20 7v5h-5M4 17v-5h5"/><path d="M5.5 9a7 7 0 0 1 12-2L20 12M4 12l2.5 5a7 7 0 0 0 12-2"/></svg> Load holidays</button></div>
               <p class="source-disclaimer">Holiday data provided by Nager.Date. Check local rules and employer-specific days before relying on the list.</p>
               <div class="holiday-list-heading"><strong>Added holidays</strong><span id="holidayListCount">0 dates</span></div>
               <div class="holiday-list" id="holidayList"></div>
