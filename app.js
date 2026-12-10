@@ -14,8 +14,7 @@ const DE_TRANSLATIONS = {
   'Saved on this device':'Auf diesem Gerät gespeichert','Install Daybook':'Daybook installieren','Install':'Installieren',
   'OFFLINE READY':'OFFLINE BEREIT','YOUR TIME, WELL PLANNED':'DEINE ZEIT, GUT GEPLANT',
   'Make room for time off.':'Schaffe Raum für freie Zeit.','Plan your breaks, see the real working days, and keep track of what’s left.':'Plane deine Auszeiten, sieh die tatsächlichen Arbeitstage und behalte deinen Resturlaub im Blick.',
-  'Import CSV':'CSV importieren','Export CSV':'CSV exportieren','Export PDF':'PDF exportieren',
-  'Export backup':'Backup exportieren','Import backup':'Backup importieren',
+  'Import':'Importieren','Export':'Exportieren',
   'Backup export ready':'Backup-Export ist bereit',
   'Backup restored: {periods} leave periods, {holidays} public holidays.':'Backup wiederhergestellt: {periods} Urlaubszeiträume, {holidays} Feiertage.',
   'Replace all current data with this backup?':'Alle aktuellen Daten durch dieses Backup ersetzen?',
@@ -720,6 +719,13 @@ function deleteRequest(id) {
 function deleteHoliday(id) {
   state.holidays = state.holidays.filter(h => h.id !== id); saveState(); renderHolidayList(); renderPlanner(); showToast(tr('Public holiday removed'));
 }
+function closeMenus(){
+  document.querySelectorAll('.menu.open').forEach(menu=>{
+    menu.classList.remove('open');
+    const toggle=menu.querySelector('.menu-toggle');
+    if(toggle)toggle.setAttribute('aria-expanded','false');
+  });
+}
 function bindEvents() {
   document.querySelectorAll('[data-screen]').forEach(button=>button.addEventListener('click',()=>switchScreen(button.dataset.screen)));
   document.querySelectorAll('[data-scroll-to]').forEach(button=>button.addEventListener('click',()=>$(button.dataset.scrollTo).scrollIntoView({behavior:'smooth',block:'center'})));
@@ -733,6 +739,19 @@ function bindEvents() {
   $('exportCsvButton').addEventListener('click',exportCSV);
   $('exportPdfButton').addEventListener('click',exportPDF);
   $('exportBackupButton').addEventListener('click',exportBackup);
+  document.querySelectorAll('.menu').forEach(menu=>{
+    const toggle=menu.querySelector('.menu-toggle');
+    if(!toggle)return;
+    toggle.addEventListener('click',event=>{
+      event.stopPropagation();
+      const wasOpen=menu.classList.contains('open');
+      closeMenus();
+      if(!wasOpen){menu.classList.add('open');toggle.setAttribute('aria-expanded','true');}
+    });
+    menu.querySelectorAll('.menu-item').forEach(item=>item.addEventListener('click',closeMenus));
+  });
+  document.addEventListener('click',closeMenus);
+  document.addEventListener('keydown',event=>{if(event.key==='Escape')closeMenus();});
   $('importBackupButton').addEventListener('click',()=>$('backupFile').click());
   $('backupFile').addEventListener('change',async event=>{
     const file=event.target.files?.[0]; if(!file)return;

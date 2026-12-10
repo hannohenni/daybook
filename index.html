@@ -53,13 +53,23 @@
             <p class="page-subtitle">Plan your breaks, see the real working days, and keep track of what’s left.</p>
           </div>
           <div class="heading-actions">
-            <button class="button button-secondary" id="importCsvButton" type="button"><svg viewBox="0 0 24 24"><path d="M12 15V3m0 0L8 7m4-4 4 4M4 14v5a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5"/></svg> Import CSV</button>
+            <div class="menu">
+              <button class="button button-secondary menu-toggle" id="importMenuButton" type="button" aria-haspopup="true" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M12 15V3m0 0L8 7m4-4 4 4M4 14v5a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5"/></svg> Import <svg class="menu-chevron" viewBox="0 0 24 24"><path d="m7 10 5 5 5-5"/></svg></button>
+              <div class="menu-list" id="importMenu" role="menu">
+                <button class="menu-item" id="importCsvButton" type="button" role="menuitem"><svg viewBox="0 0 24 24"><path d="M12 15V3m0 0L8 7m4-4 4 4M4 14v5a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5"/></svg> CSV</button>
+                <button class="menu-item" id="importBackupButton" type="button" role="menuitem"><svg viewBox="0 0 24 24"><path d="M12 15V3m0 0L8 7m4-4 4 4M4 14v5a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5"/></svg> Backup</button>
+              </div>
+            </div>
             <input id="csvFile" type="file" accept=".csv,text/csv" hidden>
-            <button class="button button-secondary" id="exportCsvButton" type="button"><svg viewBox="0 0 24 24"><path d="M12 3v12m0 0 4-4m-4 4-4-4M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg> Export CSV</button>
-            <button class="button button-secondary" id="exportBackupButton" type="button"><svg viewBox="0 0 24 24"><path d="M12 3v12m0 0 4-4m-4 4-4-4M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg> Export backup</button>
-            <button class="button button-secondary" id="importBackupButton" type="button"><svg viewBox="0 0 24 24"><path d="M12 15V3m0 0L8 7m4-4 4 4M4 14v5a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5"/></svg> Import backup</button>
+            <div class="menu">
+              <button class="button button-secondary menu-toggle" id="exportMenuButton" type="button" aria-haspopup="true" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M12 3v12m0 0 4-4m-4 4-4-4M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg> Export <svg class="menu-chevron" viewBox="0 0 24 24"><path d="m7 10 5 5 5-5"/></svg></button>
+              <div class="menu-list" id="exportMenu" role="menu">
+                <button class="menu-item" id="exportCsvButton" type="button" role="menuitem"><svg viewBox="0 0 24 24"><path d="M12 3v12m0 0 4-4m-4 4-4-4M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg> CSV</button>
+                <button class="menu-item" id="exportBackupButton" type="button" role="menuitem"><svg viewBox="0 0 24 24"><path d="M12 3v12m0 0 4-4m-4 4-4-4M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg> Backup</button>
+                <button class="menu-item" id="exportPdfButton" type="button" role="menuitem"><svg viewBox="0 0 24 24"><path d="M7 3h8l4 4v14H7zM15 3v5h5M9 13h8M9 17h6"/></svg> PDF</button>
+              </div>
+            </div>
             <input id="backupFile" type="file" accept=".json,application/json" hidden>
-            <button class="button button-primary" id="exportPdfButton" type="button"><svg viewBox="0 0 24 24"><path d="M7 3h8l4 4v14H7zM15 3v5h5M9 13h8M9 17h6"/></svg> Export PDF</button>
           </div>
         </div>
 
