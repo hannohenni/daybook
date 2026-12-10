@@ -13,7 +13,7 @@ A small, installable Progressive Web App for planning annual leave. It calculate
 - Annual balance calculated separately for each calendar year. Overlapping periods are rejected when entered manually; CSV imports skip exact duplicates.
 - CSV export and import for carrying plans between years or devices.
 - Full backup: export everything — settings, holidays and leave periods — as a single JSON file, and restore it later with Import backup. Importing a backup replaces all current data on this device.
-- Year selectors cover ten years back and ten years ahead of the current year, plus any years your leave periods fall in.
+- Year selectors cover ten years back and run up to 2063 (regular retirement at 67), plus any years your leave periods fall in.
 - Print-ready PDF export (choose “Save as PDF” in the browser print dialog).
 - Local-first storage and an offline app shell. No account or server is required.
 
