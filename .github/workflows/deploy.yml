@@ -27,15 +27,10 @@ jobs:
         uses: actions/configure-pages@v5
         with:
           enablement: true
-      - name: Reassemble and unpack Daybook source
-        run: |
-          cat .source-parts/daybook-source.zip.part-* | base64 -d > daybook-source.zip
-          mkdir -p site
-          unzip -q daybook-source.zip -d site
       - name: Upload site artifact
         uses: actions/upload-pages-artifact@v4
         with:
-          path: site/annual-leave-planner
+          path: .
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
